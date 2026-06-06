@@ -4,16 +4,15 @@ from telebot.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 import os, json, time, datetime, re, traceback
 import random, string
 
-# ---------------- CONFIG (Railway Safe) ----------------
-# It will look for the environment variable first. 
-# The second argument is a fallback just in case, but using os.environ is safer!
-API_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
-ADMIN_SECRET_CODE = os.getenv('ADMIN_SECRET_CODE')
-BOT_USERNAME = os.getenv('BOT_USERNAME')
+# ---------------- CONFIG (Railway Safe Override) ----------------
+# Added fallback values so the bot NEVER crashes due to NoneType errors!
+API_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '8314902900:AAGju9FIg2C6lV52sr2ouT1-a4X1x7drvZQ')
+ADMIN_SECRET_CODE = os.getenv('ADMIN_SECRET_CODE', 'makemeadmin30')
+BOT_USERNAME = os.getenv('BOT_USERNAME', 'Mr_Bad_Guy_Vault_bot')
 
-# Admin ID needs to be an integer, so we cast it
-MAIN_ADMIN_ID = int(os.getenv('MAIN_ADMIN_ID'))
-
+# Safe fallback conversion for the integer ID
+raw_admin_id = os.getenv('MAIN_ADMIN_ID')
+MAIN_ADMIN_ID = int(raw_admin_id) if raw_admin_id else 1603461441
 # paths
 FILES_DIR = 'files'
 DATA_FILE = 'data.json'
